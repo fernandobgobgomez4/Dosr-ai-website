@@ -25,5 +25,6 @@ Spelling: the name is "DOSR-AI" (capitals, hyphen).
 ## Pages
 
 - [Home](https://dosrai.com/): the full overview and FAQ.
+- [How to reconstitute a peptide vial](https://dosrai.com/learn/peptide-reconstitution/): concentration math from mg in the vial and mL of bacteriostatic water to mcg per unit on a U-100 syringe, with a worked example, a quick table and sources. Educational only, no dosing advice.
 - [Privacy policy](https://fernandobgobgomez4.github.io/Dosr-ai-legal/privacy-policy)
 - [Terms of service](https://fernandobgobgomez4.github.io/Dosr-ai-legal/terms-of-service)
