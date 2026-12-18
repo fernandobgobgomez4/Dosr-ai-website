@@ -10,41 +10,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DOSR-AI: Health &amp; Fitness Tracker | Lifts in 3D, Nutrition, Compounds</title>
-<meta name="description" content="One app instead of five: lift with 3D form, eat on pace with a nutrition plan and water tracking, track every compound you take, and learn why it works. With an AI coach that reads your own logs. iOS & Android.">
+<title>DOSR-AI: Health &amp; Fitness Tracker | Lifts, Food, Compounds</title>
+<meta name="description" content="Track lifts with 3D form, nutrition and water, and every compound you take, from peptides and GLP-1s to supplements. One free app for iPhone and Android.">
 <link rel="canonical" href="https://dosrai.com/">
-<link rel="icon" href="img/icon.webp" type="image/webp">
-<link rel="apple-touch-icon" href="img/icon.webp">
+<link rel="icon" href="/img/icon.webp" type="image/webp" sizes="256x256">
+<link rel="apple-touch-icon" href="/img/icon.webp">
 <meta name="theme-color" content="#070709">
+<meta name="application-name" content="DOSR-AI">
+<meta name="apple-mobile-web-app-title" content="DOSR-AI">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="DOSR-AI">
 <meta property="og:url" content="https://dosrai.com/">
-<meta property="og:title" content="DOSR-AI: one app instead of five">
-<meta property="og:description" content="Lifts in 3D, nutrition and water, every compound you take, and Learn. One app instead of five. Free on iOS & Android.">
+<meta property="og:title" content="DOSR-AI: Health &amp; Fitness Tracker">
+<meta property="og:description" content="Lifts in 3D, nutrition and water, every compound you take, and Learn. One app instead of five. Free on iOS &amp; Android.">
 <meta property="og:image" content="https://dosrai.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DOSR-AI: Health &amp; Fitness Tracker">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DOSR-AI: one app instead of five">
-<meta name="twitter:description" content="Lifts in 3D, nutrition and water, every compound you take, and Learn. One app instead of five. Free on iOS & Android.">
+<meta name="twitter:title" content="DOSR-AI: Health &amp; Fitness Tracker">
+<meta name="twitter:description" content="Lifts in 3D, nutrition and water, every compound you take, and Learn. One app instead of five. Free on iOS &amp; Android.">
 <meta name="twitter:image" content="https://dosrai.com/assets/og.png">
 <meta name="apple-itunes-app" content="app-id=6789022725">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;700&display=swap">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "DOSR-AI",
-  "operatingSystem": "iOS, Android",
-  "applicationCategory": "HealthApplication",
-  "description": "Health and fitness tracker: lifts with 3D form, nutrition and water, compounds, Learn lessons with sources, and an AI coach that reads your own logs. Educational only, not medical advice.",
-  "url": "https://dosrai.com/",
-  "offers": {
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://dosrai.com/#website",
+   "url": "https://dosrai.com/",
+   "name": "DOSR-AI",
+   "alternateName": [
+    "DOSR-AI: Health & Fitness Tracker",
+    "DOSR AI",
+    "DOSRAI"
+   ],
+   "publisher": {
+    "@id": "https://dosrai.com/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://dosrai.com/#org",
+   "name": "DOSR AI LLC",
+   "url": "https://dosrai.com/",
+   "logo": "https://dosrai.com/img/icon.webp",
+   "sameAs": [
+    "https://apps.apple.com/us/app/dosr-ai/id6789022725",
+    "https://play.google.com/store/apps/details?id=com.dosrai.app"
+   ]
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://dosrai.com/#app",
+   "name": "DOSR-AI: Health & Fitness Tracker",
+   "alternateName": "DOSR-AI",
+   "operatingSystem": "iOS, Android",
+   "applicationCategory": "HealthApplication",
+   "applicationSubCategory": "Fitness tracker",
+   "description": "Health and fitness tracker: lifts with 3D form, nutrition and water, compounds (peptides, GLP-1s, hormones, supplements), Learn lessons with sources, and an AI coach that reads your own logs. Educational only, not medical advice.",
+   "url": "https://dosrai.com/",
+   "image": "https://dosrai.com/assets/og.png",
+   "installUrl": [
+    "https://apps.apple.com/us/app/dosr-ai/id6789022725",
+    "https://play.google.com/store/apps/details?id=com.dosrai.app"
+   ],
+   "sameAs": [
+    "https://apps.apple.com/us/app/dosr-ai/id6789022725",
+    "https://play.google.com/store/apps/details?id=com.dosrai.app"
+   ],
+   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD",
     "description": "Free to use. DOSR Pro $9.99/month or $79.99/year with a 1-week free trial."
+   },
+   "publisher": {
+    "@id": "https://dosrai.com/#org"
+   }
   },
-  "publisher": { "@type": "Organization", "name": "DOSR AI LLC" }
+  {
+   "@type": "FAQPage",
+   "@id": "https://dosrai.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is this medical advice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. DOSR-AI is a tracker and an educational tool. It never tells you what to take or how much, and the coach answers from your own logs. Talk to a clinician about anything medical. The app is for adults 18 and over."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which compounds can I track?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The library has 132, from peptides and GLP-1s to hormones and supplements. If yours isn't there, add it by name and log it the same way."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I have to use all of it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Setup asks what you're here for, lifting, nutrition, compounds or all three, and the app leads with those. The rest is a tap away when you want it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where does my data go?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your logs are private to your account. Export everything as CSV or JSON whenever you like, and deleting your account deletes your data."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it on Android?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on Google Play, alongside the App Store version for iPhone."
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 <style>
