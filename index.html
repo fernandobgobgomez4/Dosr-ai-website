@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
-  dosrai.com: DOSR-AI marketing site v4 (10-29, the 1.0.4 rebrand: health & fitness, one app instead of five).
-  DEPLOY: push to main; Vercel deploys on its own.
-  Screens in img/ are the real 1.0.4 app screens (demo account, no dose amounts anywhere).
+  dosrai.com: DOSR-AI marketing site v5 (12-18, the 1.1.1 refresh: all-in-one health & fitness, fewer words).
+  DEPLOY: push to main; Vercel deploys on its own. Goes live the day 1.1.1 is approved, with Fernando's go.
+  Screens img/s-*.webp are the locked 1.1.1 Astra COLOR store set (ios-6.9, 600x1300). Icon = the bigger mark (D9).
+  Guides live under /learn/ (first: /learn/peptide-reconstitution/).
   The big shutter behind the page is the app icon's six blades; it turns with scroll and lights a blade per section.
   Legal pages live on the Dosr-ai-legal GitHub Pages site (the app links the same URLs).
 -->
@@ -202,8 +203,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .badges img{height:48px;width:auto;display:block}
 .fine{font-family:var(--f-mono);font-size:12px;color:var(--dim)}
 .stack3{position:relative;height:clamp(460px,52vw,620px)}
-.phone{position:absolute;width:clamp(170px,19vw,240px);aspect-ratio:600/1203;border-radius:30px;overflow:hidden;border:1px solid var(--lineHi);background:#000;box-shadow:0 30px 70px rgba(0,0,0,.6)}
-.phone img{width:100%;height:100%;object-fit:contain;object-position:top;display:block;background:#070709}
+.phone{position:absolute;width:clamp(170px,19vw,240px);aspect-ratio:600/1300;border-radius:22px;overflow:hidden;border:1px solid var(--lineHi);background:#000;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block;background:#070709}
 .stack3 .p1{left:2%;top:12%;transform:rotate(-7deg)}
 .stack3 .p2{left:50%;top:0;transform:translateX(-50%);z-index:2;width:clamp(200px,22vw,276px);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px var(--emLine),0 0 60px rgba(16,185,129,.18)}
 .stack3 .p3{right:2%;top:12%;transform:rotate(7deg)}
@@ -262,6 +263,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .shots .phone{position:relative;width:min(46%,250px)}
 .shots .phone:nth-child(2){margin-top:60px}
 .shots.single .phone{width:min(62%,280px)}
+.guide-link{justify-self:start;font-size:14px;color:var(--emHi);text-decoration:none;border-bottom:1px solid var(--emLine);padding-bottom:2px}
+.guide-link:hover{color:var(--white)}
 .callout{position:absolute;font-family:var(--f-mono);font-size:11px;color:var(--white);background:rgba(14,14,17,.92);border:1px solid var(--lineHi);border-left:2px solid var(--c,var(--em));border-radius:8px;padding:7px 10px;white-space:nowrap;z-index:2}
 
 /* macro plate, drawn: the nutrition chapter's own detail */
@@ -323,7 +326,7 @@ footer .r{margin-left:auto}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="DOSR-AI home"><img src="img/icon.webp" alt="" width="30" height="30"><span class="word">DOSR<span>-AI</span></span></a>
-    <nav aria-label="Sections"><a href="#lifting">Lifting</a><a href="#nutrition">Nutrition</a><a href="#compounds">Compounds</a><a href="#learn">Learn</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Sections"><a href="#lifting">Lifting</a><a href="#nutrition">Nutrition</a><a href="#compounds">Compounds</a><a href="#learn">Learn</a><a href="#pricing">Pricing</a><a href="/learn/peptide-reconstitution/">Guides</a></nav>
     <a class="btn" href="https://apps.apple.com/us/app/dosr-ai/id6789022725">Get the app</a>
   </div>
 </header>
@@ -332,9 +335,9 @@ footer .r{margin-left:auto}
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <div class="kicker"><b>Health &amp; fitness</b> · iOS &amp; Android</div>
-        <h1>One app instead of <em>five</em>.</h1>
-        <p class="lede">Lift with 3D form, eat on pace, track every compound you take, and learn why it all works. With a coach that reads your own logs.</p>
+        <div class="kicker"><b>DOSR-AI: Health &amp; Fitness</b> · iOS &amp; Android</div>
+        <h1>Food, lifts, compounds. <em>One app.</em></h1>
+        <p class="lede">Eat on pace, lift with 3D form, track what you take, and learn why it works.</p>
         <div class="badges">
           <a href="https://apps.apple.com/us/app/dosr-ai/id6789022725"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="144" height="48"></a>
           <a href="https://play.google.com/store/apps/details?id=com.dosrai.app"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="162" height="48"></a>
@@ -342,10 +345,9 @@ footer .r{margin-left:auto}
         <p class="fine">Free to start · Pro yearly with a 7-day free trial · 18+</p>
       </div>
       <div class="stack3" aria-label="Three DOSR-AI screens">
-        <div class="phone p1"><img src="img/food.webp" alt="Nutrition: today's plate on pace" loading="eager"></div>
-        <div class="phone p2 float"><img src="img/guide.webp" alt="A lift page with the live 3D player" loading="eager"></div>
-        <div class="phone p3"><img src="img/home.webp" alt="Home: next dose, today's plate and water" loading="eager"></div>
-        <div class="tag3d">● live 3D · drag to orbit</div>
+        <div class="phone p1"><img src="img/s-food.webp" alt="Eat to your numbers: food and water on pace" width="600" height="1300" loading="eager"></div>
+        <div class="phone p2 float"><img src="img/s-day.webp" alt="Your whole day at a glance: the Home screen" width="600" height="1300" loading="eager"></div>
+        <div class="phone p3"><img src="img/s-lifts.webp" alt="Stronger every week: Bench Press in 3D" width="600" height="1300" loading="eager"></div>
       </div>
     </div>
   </section>
@@ -389,16 +391,15 @@ footer .r{margin-left:auto}
       <div class="copy">
         <span class="pillar"><i></i>Lifting</span>
         <h2>Every lift, <em>in 3D</em>.</h2>
-        <p class="lede">Watch the form before you load the bar. Turn the body to any angle, switch to the female figure, and see each phase of the rep light up as it plays.</p>
+        <p class="lede">Watch the form before you load the bar, from any angle.</p>
         <ul class="points">
           <li>235 lifts by name, muscle or equipment, the common ones animated</li>
           <li>Three form cues and the most common mistake on every lift</li>
           <li>Plate loader, PRs spotted as you log, an estimated 1RM without testing it</li>
         </ul>
       </div>
-      <div class="shots">
-        <div class="phone"><img src="img/guide.webp" alt="Back Squat page with the 3D player and rep phases" loading="lazy"></div>
-        <div class="phone"><img src="img/library.webp" alt="The lift library list" loading="lazy"></div>
+      <div class="shots single">
+        <div class="phone"><img src="img/s-lifts.webp" alt="Bench Press page with the 3D player and rep phases" width="600" height="1300" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -408,7 +409,7 @@ footer .r{margin-left:auto}
       <div class="copy">
         <span class="pillar"><i></i>Nutrition &amp; water</span>
         <h2>Eat <em>on pace</em>.</h2>
-        <p class="lede">A plan built from your body and your training days, then a plate that fills as the day goes. You always know whether you're ahead, on pace or behind.</p>
+        <p class="lede">A plan built from your body and training days. Always know if you're on pace.</p>
         <div class="plate" aria-hidden="true">
           <svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="31" fill="none" stroke="#1d1d24" stroke-width="8"/><circle cx="38" cy="38" r="31" fill="none" stroke="var(--em)" stroke-width="8" stroke-dasharray="133 195" stroke-linecap="round" transform="rotate(-90 38 38)"/><circle cx="38" cy="38" r="20" fill="none" stroke="var(--carb)" stroke-width="6" stroke-dasharray="70 126" stroke-linecap="round" transform="rotate(-90 38 38)"/><circle cx="38" cy="38" r="10" fill="none" stroke="var(--fat)" stroke-width="5" stroke-dasharray="40 63" stroke-linecap="round" transform="rotate(-90 38 38)"/></svg>
           <dl><dt>protein</dt><dd>142 / 180 g</dd><dt>carbs</dt><dd>168 / 300 g</dd><dt>fat</dt><dd>40 / 62 g</dd><dt>water</dt><dd style="color:var(--water)">72 / 100 oz</dd></dl>
@@ -420,7 +421,7 @@ footer .r{margin-left:auto}
         </ul>
       </div>
       <div class="shots single">
-        <div class="phone"><img src="img/food.webp" alt="Nutrition Today, on pace" loading="lazy"></div>
+        <div class="phone"><img src="img/s-food.webp" alt="Food and water today, on pace" width="600" height="1300" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -430,16 +431,16 @@ footer .r{margin-left:auto}
       <div class="copy">
         <span class="pillar"><i></i>Compounds</span>
         <h2>Every compound <em>you dose</em>.</h2>
-        <p class="lede">Peptides, TRT, GLP-1s, supplements. Build your stack, log a dose in two taps, and let the app rotate your sites and do the reconstitution math.</p>
+        <p class="lede">Peptides, TRT, GLP-1s, supplements. Log a shot in two taps; the app rotates injection sites and does the vial math.</p>
         <ul class="points">
           <li>132 compounds in the library, or add your own</li>
           <li>A body map that rotates injection sites and flags the overused ones</li>
           <li>The calculator draws your syringe to the exact mark</li>
         </ul>
+        <a class="guide-link" href="/learn/peptide-reconstitution/">Guide: how to reconstitute a vial &rarr;</a>
       </div>
-      <div class="shots">
-        <div class="phone"><img src="img/home.webp" alt="Home: next dose and next site" loading="lazy"></div>
-        <div class="phone"><img src="img/sites.webp" alt="Injection site body map" loading="lazy"></div>
+      <div class="shots single">
+        <div class="phone"><img src="img/s-vial.webp" alt="Vial math: the syringe drawn to the mark" width="600" height="1300" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -449,35 +450,15 @@ footer .r{margin-left:auto}
       <div class="copy">
         <span class="pillar"><i></i>Learn</span>
         <h2>Learn as <em>you log</em>.</h2>
-        <p class="lede">Short lessons that take a minute or two, each with its sources listed, and each ending in something you do in the app. Not a feed. A path.</p>
+        <p class="lede">Lessons of a minute or two, each with its sources. Not a feed. A path.</p>
         <div class="topics">
           <span><b>Lifting</b> · sets, reps, rest</span><span>Progressive overload</span><span>Bench setup</span><span>Bracing</span>
           <span><b>Nutrition</b> · protein per day</span><span>Creatine</span><span>Fuel before the gym</span><span>Seed oils</span>
           <span><b>Cardio</b> · heart-rate zones</span><span><b>Hydration</b> · how much water</span>
         </div>
       </div>
-      <div class="shots">
-        <div class="phone"><img src="img/learn.webp" alt="Learn home" loading="lazy"></div>
-        <div class="phone"><img src="img/lesson.webp" alt="A lesson card" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chapter" id="progress" style="--c:var(--emHi)">
-    <div class="wrap">
-      <div class="copy">
-        <span class="pillar"><i></i>Labs &amp; progress</span>
-        <h2>See the week <em>you put in</em>.</h2>
-        <p class="lede">Scan a lab report with your camera and every marker lands on a timeline. Weight, lifts and nutrition sit side by side, so the trends read together.</p>
-        <ul class="points">
-          <li>Bloodwork markers tracked across every draw, with their ranges</li>
-          <li>Weight and strength trends from the day you started</li>
-          <li>Export everything as CSV or JSON, any time</li>
-        </ul>
-      </div>
-      <div class="shots">
-        <div class="phone"><img src="img/labs.webp" alt="Labs panels" loading="lazy"></div>
-        <div class="phone"><img src="img/progress.webp" alt="Progress" loading="lazy"></div>
+      <div class="shots single">
+        <div class="phone"><img src="img/s-learn.webp" alt="A Learn lesson with its evidence level" width="600" height="1300" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -487,7 +468,7 @@ footer .r{margin-left:auto}
       <div class="copy">
         <span class="pillar" style="--c:#f97316"><i></i>The coach</span>
         <h2>A coach with <em>your numbers</em> in front of it.</h2>
-        <p class="lede">Tap the red panda in the corner. He reads what you've logged and answers about you: your lifts, your macros, your week. Educational by design: he won't tell you what to take.</p>
+        <p class="lede">Ask Kuma, the red panda. He reads your logs and answers about you. He won't tell you what to take.</p>
       </div>
       <div class="chat" aria-label="Example conversation with the coach"><span class="kicker" style="font-size:10px">Example chat</span>
         <img class="panda" src="img/panda-peek.webp" alt="The red panda coach peeking over the chat" width="120" height="114">
@@ -558,7 +539,7 @@ footer .r{margin-left:auto}
 <footer>
   <div class="wrap">
     <a class="brand" href="#top" style="font-size:15px"><span class="word">DOSR<span>-AI</span></span></a>
-    <a href="https://fernandobgobgomez4.github.io/Dosr-ai-legal/privacy-policy">Privacy</a><a href="https://fernandobgobgomez4.github.io/Dosr-ai-legal/terms-of-service">Terms</a>
+    <a href="/learn/peptide-reconstitution/">Guides</a><a href="https://fernandobgobgomez4.github.io/Dosr-ai-legal/privacy-policy">Privacy</a><a href="https://fernandobgobgomez4.github.io/Dosr-ai-legal/terms-of-service">Terms</a>
     <span>Support: <span class="mono" style="color:var(--text);user-select:all">support@dosrai.com</span></span>
     <span class="r">© 2026 DOSR AI LLC</span>
   </div>
