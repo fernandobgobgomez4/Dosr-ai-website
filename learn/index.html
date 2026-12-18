@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- dosrai.com/learn/ : list of guides (12-18, D3). Add a row per new guide. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Guides | DOSR-AI</title>
+<meta name="description" content="Short, sourced guides from DOSR-AI: reconstitution math and how to track a stack. Educational only.">
+<link rel="canonical" href="https://dosrai.com/learn/">
+<link rel="icon" href="/img/icon.webp" type="image/webp" sizes="256x256">
+<meta name="theme-color" content="#070709">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DOSR-AI">
+<meta property="og:url" content="https://dosrai.com/learn/">
+<meta property="og:title" content="DOSR-AI Guides">
+<meta property="og:image" content="https://dosrai.com/assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#070709; --surface:#0e0e11; --card:#15151a; --line:#1d1d24; --lineHi:#2d2d36;
+  --text:#dcdce0; --white:#ffffff; --muted:#8e8e98; --dim:#74747e;
+  --em:#10b981; --emHi:#34d399; --emLine:rgba(16,185,129,.3);
+  --fat:#a78bfa;
+  --f-body:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --wrap:820px;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--emHi);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.kicker b{color:var(--em);font-weight:700}
+h1,h2,h3{color:var(--white);margin:0;text-wrap:balance;letter-spacing:-.035em;line-height:1.05;font-weight:800}
+h1{font-size:clamp(38px,6.4vw,68px)}
+h2{font-size:clamp(26px,3.6vw,38px)}
+h3{font-size:17px;letter-spacing:-.02em;line-height:1.25}
+h1 em,h2 em{font-style:normal;color:var(--em)}
+p{margin:0}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:34em}
+.fine{font-family:var(--f-mono);font-size:12px;color:var(--dim)}
+
+/* nav (same as home) */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(7,7,9,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px;max-width:1160px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.03em;color:var(--white);font-size:19px}
+.brand img{width:30px;height:30px;border-radius:8px;display:block}
+.brand .word span{color:var(--em)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--em);color:#04120c;font-weight:800;font-size:14px;text-decoration:none;border-radius:999px;padding:10px 18px;box-shadow:0 0 28px rgba(16,185,129,.35);margin-left:auto}
+
+section{padding-block:clamp(36px,5vw,56px)}
+.hero{padding-top:clamp(48px,7vw,84px)}
+.hero .wrap{display:grid;gap:18px}
+
+/* the three formulas */
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.steps li::before{content:counter(s);grid-row:span 2;width:28px;height:28px;border-radius:50%;border:1px solid var(--emLine);color:var(--em);font-family:var(--f-mono);font-size:13px;display:grid;place-items:center}
+.eq{font-family:var(--f-mono);font-size:clamp(14px,1.8vw,16px);color:var(--white);overflow-wrap:anywhere}
+.eq b{color:var(--em);font-weight:700}
+
+/* worked example */
+.example{margin-top:24px;border:1px solid var(--emLine);border-radius:20px;background:linear-gradient(180deg,rgba(16,185,129,.07),var(--surface) 60%);padding:22px;display:grid;gap:16px}
+.tag{justify-self:start;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#04120c;background:var(--em);border-radius:999px;padding:4px 10px;font-weight:700}
+.calc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-family:var(--f-mono);font-size:14px}
+.calc dt{color:var(--muted)} .calc dd{margin:0;color:var(--white)}
+.syringe{width:100%;height:auto;display:block}
+
+/* quick table */
+.tbl{width:100%;border-collapse:collapse;margin-top:20px;font-family:var(--f-mono);font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{color:var(--muted);font-weight:400;font-size:12px}
+.tbl tbody th{color:var(--white);font-weight:700}
+.tbl td{color:var(--text)}
+
+/* faq (same as home) */
+.list{display:grid;gap:10px;margin-top:22px}
+details{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:0 18px}
+summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;color:var(--white);display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--em)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 16px;font-size:15px;max-width:62ch}
+
+/* cta */
+.cta .box{border:1px solid var(--emLine);border-radius:22px;padding:clamp(22px,4vw,34px);display:grid;gap:16px;justify-items:start;background:radial-gradient(70% 90% at 100% 0%,rgba(16,185,129,.12),transparent 70%),var(--surface)}
+.badges{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.badges img{height:48px;width:auto;display:block}
+
+.sources{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.sources a{color:var(--text);text-decoration-color:var(--lineHi)}
+.sources a:hover{color:var(--white)}
+
+footer{border-top:1px solid var(--line);padding-block:28px 40px;margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;font-size:13px;color:var(--muted);max-width:1160px}
+footer a{text-decoration:none} footer a:hover{color:var(--white)}
+footer .r{margin-left:auto}
+
+.guides{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.guides a{display:grid;gap:4px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.guides a:hover{border-color:var(--emLine)}
+.guides b{color:var(--white);font-size:18px;letter-spacing:-.02em}
+.guides span{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="DOSR-AI home"><img src="/img/icon.webp" alt="" width="30" height="30"><span class="word">DOSR<span>-AI</span></span></a>
+    <a class="btn" href="https://apps.apple.com/us/app/dosr-ai/id6789022725">Get the app</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker"><b>Learn</b></span>
+      <h1>Guides.</h1>
+      <p class="fine">Short and sourced. Educational only.</p>
+      <ul class="guides">
+        <li><a href="/learn/peptide-reconstitution/"><b>How to reconstitute a peptide vial</b><span>The math from mg to units on the syringe</span></a></li>
+        <li><a href="/learn/track-a-peptide-stack/"><b>How to track a peptide stack</b><span>Shots, injection sites, vials, one calendar</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" style="font-size:15px"><span class="word">DOSR<span>-AI</span></span></a>
+    <a href="https://fernandobgobgomez4.github.io/Dosr-ai-legal/privacy-policy">Privacy</a><a href="https://fernandobgobgomez4.github.io/Dosr-ai-legal/terms-of-service">Terms</a>
+    <span class="r">© 2026 DOSR AI LLC</span>
+  </div>
+</footer>
+</body>
+</html>

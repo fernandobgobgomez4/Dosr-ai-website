@@ -26,5 +26,7 @@ Spelling: the name is "DOSR-AI" (capitals, hyphen).
 
 - [Home](https://dosrai.com/): the full overview and FAQ.
 - [How to reconstitute a peptide vial](https://dosrai.com/learn/peptide-reconstitution/): concentration math from mg in the vial and mL of bacteriostatic water to mcg per unit on a U-100 syringe, with a worked example, a quick table and sources. Educational only, no dosing advice.
+- [How to track a peptide stack](https://dosrai.com/learn/track-a-peptide-stack/): what to log for every shot (compound, amount, time, injection site), rotating injection sites, vial levels and restock timing, and one calendar for several compounds, with sources. Educational only; never says what to take, how much or how often.
+- [Guides](https://dosrai.com/learn/): all DOSR-AI guides.
 - [Privacy policy](https://fernandobgobgomez4.github.io/Dosr-ai-legal/privacy-policy)
 - [Terms of service](https://fernandobgobgomez4.github.io/Dosr-ai-legal/terms-of-service)
