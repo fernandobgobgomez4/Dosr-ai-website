@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · One screen at a time · Home</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@400;700&display=swap">
+<style>
+/* Direction B, "One screen at a time": one centred column. Each section is one big headline and one real screen,
+   nothing else. The Obsidian backdrop's accent edge changes colour with the section, the way the app's does. */
+:root{--bg:#050507;--surface:#0e0e11;--border:#1d1d24;--borderHi:#2d2d36;--ink:#fff;--text:#dcdce0;--muted:#8a8a94;--mutedHi:#a1a1aa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+nav{position:absolute;top:0;left:0;right:0;z-index:3}
+nav .in{max-width:1180px;margin:0 auto;padding:20px 24px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:26px;height:26px}
+nav .links{margin-left:auto;display:flex;gap:20px;font-size:14px;color:var(--mutedHi)}
+nav .links a{text-decoration:none}
+@media(max-width:700px){nav .links a:not(:last-child){display:none}}
+
+.scene{position:relative;overflow:hidden;text-align:center;padding:120px 24px 0}
+.scene .bd{position:absolute;inset:0;pointer-events:none}.scene .bd svg{width:100%;height:100%}
+.scene>*:not(.bd){position:relative}
+h1{font-size:clamp(44px,7.4vw,88px);line-height:1;letter-spacing:-3px;color:var(--ink);margin:0 auto 18px;font-weight:800;max-width:12ch}
+h2{font-size:clamp(36px,5.6vw,64px);line-height:1.02;letter-spacing:-2px;color:var(--ink);margin:0 auto 14px;font-weight:800;max-width:13ch}
+.lede{font-size:18px;color:var(--mutedHi);margin:0 auto 30px}
+.cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.cta img{height:48px;width:auto}
+.screen{margin:56px auto 0;max-width:560px;border-radius:22px 22px 0 0;border:1px solid var(--borderHi);border-bottom:0;overflow:hidden;background:#0c0b10}
+.screen.wide{max-width:760px}
+.scene.hero{padding-top:150px}
+.scene .note{font:13px Geist Mono,monospace;color:var(--muted);margin-top:16px}
+.edge{height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.6}
+.scene .k{display:inline-block;font:700 13px Geist Mono,monospace;color:var(--c);margin-bottom:16px}
+
+.proof{display:flex;justify-content:center;gap:clamp(24px,6vw,72px);flex-wrap:wrap;padding:72px 24px;border-top:1px solid var(--border)}
+.proof div{text-align:center}.proof b{display:block;font:700 40px Geist Mono,monospace;color:var(--ink);letter-spacing:-1px}
+.proof span{font-size:13px;color:var(--muted)}
+
+.price{max-width:760px;margin:0 auto;padding:96px 24px;text-align:center;border-top:1px solid var(--border)}
+.row{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:28px;text-align:left}
+.row div{padding:26px}.row div+div{border-left:1px solid var(--border);background:var(--surface)}
+.row h4{margin:0;color:var(--ink);font-size:15px}.row .p{font:700 30px Geist Mono,monospace;color:var(--ink);margin:4px 0 6px}
+.row p{margin:0;font-size:14px;color:var(--mutedHi)}
+@media(max-width:600px){.row{grid-template-columns:1fr}.row div+div{border-left:0;border-top:1px solid var(--border)}}
+
+/* phones: one bar that never leaves, store picked for the phone */
+.bar{display:none}
+@media(max-width:700px){
+  .bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;align-items:center;gap:12px;padding:10px 10px 10px 14px;border-radius:16px;
+    background:rgba(21,21,26,.92);backdrop-filter:blur(14px);border:1px solid var(--borderHi)}
+  .bar img{width:34px;height:34px;border-radius:9px}
+  .bar b{color:var(--ink);font-size:15px;display:block;line-height:1.2}.bar span{font-size:12px;color:var(--muted)}
+  .bar a{margin-left:auto;background:#10b981;color:#050507;font-weight:700;font-size:15px;padding:11px 16px;border-radius:11px;text-decoration:none}
+  body{padding-bottom:84px}
+}
+footer{border-top:1px solid var(--border);padding:28px 24px;font-size:13px;color:var(--muted);display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="brand" href="#"><img src="img/mark.webp" alt="">DOSR-AI</a><div class="links"><a href="b-guide.html">Guides</a><a href="#pricing">Pricing</a><a href="https://apps.apple.com/us/app/dosr-ai/id6789022725">Download</a></div></div></nav>
+
+<section class="scene hero" style="--c:#10b981">
+  <div class="bd" data-draw="obsidian:#10b981"></div>
+  <h1>Your whole day on one screen.</h1>
+  <p class="lede">Food, lifts and compounds, in one app.</p>
+  <div class="cta">
+    <a href="https://apps.apple.com/us/app/dosr-ai/id6789022725"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.dosrai.app"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a>
+  </div>
+  <div class="note">Free · iPhone &amp; Android</div>
+  <div class="screen wide"><img src="img/day.webp" alt="DOSR-AI Home: today's dose, lift, food and water cards" width="900" height="484"></div>
+</section>
+<div class="edge" style="--c:#10b981"></div>
+
+<section class="scene" style="--c:#ef4444">
+  <div class="bd" data-draw="obsidian:#ef4444"></div>
+  <span class="k">LIFTS</span>
+  <h2>Every lift, in 3D.</h2>
+  <div class="screen"><img src="img/lift.webp" alt="Bench press in 3D" width="900" height="973"></div>
+</section>
+<div class="edge" style="--c:#ef4444"></div>
+
+<section class="scene" style="--c:#f59e0b">
+  <div class="bd" data-draw="obsidian:#f59e0b"></div>
+  <span class="k">FOOD &amp; WATER</span>
+  <h2>Eat to your numbers.</h2>
+  <div class="screen"><img src="img/food.webp" alt="Food and water today" width="900" height="721"></div>
+</section>
+<div class="edge" style="--c:#f59e0b"></div>
+
+<section class="scene" style="--c:#10b981">
+  <div class="bd" data-draw="obsidian:#10b981"></div>
+  <span class="k">COMPOUNDS</span>
+  <h2>Vial math, done.</h2>
+  <div class="screen"><img src="img/vial.webp" alt="The vial calculator" width="900" height="660"></div>
+</section>
+<div class="edge" style="--c:#10b981"></div>
+
+<div class="proof"><div><b>235</b><span>lifts</span></div><div><b>132</b><span>compounds</span></div><div><b>24</b><span>lessons, with sources</span></div></div>
+
+<section class="price" id="pricing">
+  <h2 style="max-width:none">Free to start.</h2>
+  <div class="row"><div><h4>Free</h4><div class="p">$0</div><p>Every tracker, vial math and Learn.</p></div><div><h4>DOSR Pro</h4><div class="p">$49.99/yr</div><p>Coach chats, full history. 7-day free trial.</p></div></div>
+</section>
+
+<section class="scene" style="--c:#10b981;padding-bottom:110px">
+  <div class="bd" data-draw="obsidian:#10b981"></div>
+  <img src="img/panda-peek.webp" alt="Kuma, the DOSR-AI red panda" style="width:110px;margin:0 auto 10px">
+  <h2>Start with day one.</h2>
+  <div class="cta" style="margin-top:26px">
+    <a href="https://apps.apple.com/us/app/dosr-ai/id6789022725"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.dosrai.app"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a>
+  </div>
+</section>
+<footer><span>DOSR-AI</span><a href="b-guide.html">Guides</a><span>Privacy</span><span>Terms</span><span>© 2026 DOSR AI LLC</span></footer>
+
+<div class="bar"><img src="img/icon.webp" alt=""><div><b>DOSR-AI</b><span>Free</span></div><a id="store" href="https://apps.apple.com/us/app/dosr-ai/id6789022725">Get</a></div>
+<script src="parts.js"></script>
+<script>{ if (/android/i.test(navigator.userAgent)) document.getElementById('store').href = 'https://play.google.com/store/apps/details?id=com.dosrai.app'; }</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · The Hand · Guide: reconstitute a peptide vial</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@400;700&display=swap">
+<style>
+/* Guide A: the guide is an Ace page (dosing = Ace = green). Answer first, inside an Ace-ranked card with the app's
+   own syringe and vial. Contents rail on desktop. The app pitch sits in the text, right after the worked example. */
+:root{--bg:#070709;--surface:#0e0e11;--card:#15151a;--border:#1d1d24;--borderHi:#2d2d36;--ink:#fff;--text:#dcdce0;--muted:#8a8a94;--mutedHi:#a1a1aa;--A:#10b981;--AHi:#34d399}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,7,9,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .in{max-width:1120px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none}.brand img{width:26px;height:26px}
+.get{margin-left:auto;background:var(--A);color:#070709;font-weight:700;font-size:14px;padding:10px 16px;border-radius:11px;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+
+.top{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.top .bd{position:absolute;inset:0 0 0 auto;width:min(640px,100%)}.top .bd svg{width:100%;height:100%}
+.top .in{position:relative;max-width:1120px;margin:0 auto;padding:56px 24px 48px}
+.crumb{font-size:14px;color:var(--muted);text-decoration:none}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.04;letter-spacing:-1.6px;color:var(--ink);margin:12px 0 14px;font-weight:800;max-width:16ch}
+.by{font-size:14px;color:var(--muted)}
+
+.grid{max-width:1120px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:84px;align-self:start;padding-top:40px;font-size:14px}
+.toc b{display:block;color:var(--ink);font-size:13px;margin-bottom:10px}
+.toc a{display:block;padding:6px 0 6px 12px;border-left:1.5px solid var(--border);color:var(--mutedHi);text-decoration:none}
+.toc a:hover,.toc a.on{border-color:var(--A);color:var(--ink)}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:0}.toc{position:static;padding-top:24px;display:flex;gap:8px;overflow-x:auto}.toc b{display:none}
+  .toc a{flex:none;border:1px solid var(--border);border-radius:999px;padding:6px 12px}}
+article{max-width:680px;padding:40px 0 96px}
+h2{font-size:clamp(26px,3vw,32px);line-height:1.1;letter-spacing:-.8px;color:var(--ink);margin:64px 0 16px;font-weight:800}
+p{margin:0 0 16px}
+
+/* the answer: an Ace card */
+.ace{position:relative;border:1.5px solid color-mix(in srgb,var(--A) 55%,transparent);border-radius:16px;background:color-mix(in srgb,var(--A) 7%,var(--card));padding:26px 26px 22px}
+.ace .r{position:absolute;top:14px;left:18px;color:var(--A);font-weight:800;font-size:22px;line-height:1}
+.ace .q{font-size:13px;color:var(--AHi);font-weight:700;margin:0 0 6px 28px}
+.ace .ans{font-size:clamp(22px,2.6vw,26px);line-height:1.25;color:var(--ink);font-weight:700;letter-spacing:-.4px;margin:0 0 20px}
+.ace .ans em{font-style:normal;color:var(--AHi);font-family:Geist Mono,monospace}
+.draw{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:center}
+.draw [data-draw^=vial] svg{width:44px;height:auto}
+.draw [data-draw^=syringe] svg{width:100%;height:auto}
+.ace .fine{font-size:13px;color:var(--muted);margin:14px 0 0}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:16px 18px;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
+.steps li::before{counter-increment:s;content:counter(s);grid-row:span 2;font:700 22px Geist Mono,monospace;color:var(--A)}
+.steps b{color:var(--ink)}
+.steps code{font:14px Geist Mono,monospace;color:var(--mutedHi)}
+.ex{border:1px solid var(--border);border-radius:11px;overflow:hidden}
+.ex div{display:flex;justify-content:space-between;gap:16px;padding:11px 16px;border-bottom:1px solid var(--border);font-size:15px}
+.ex div:last-child{border:0;background:color-mix(in srgb,var(--A) 8%,transparent)}
+.ex span{color:var(--muted)}.ex b{font:700 15px Geist Mono,monospace;color:var(--ink);text-align:right}
+
+/* the app inside the answer (in the text, not a side banner) */
+.inapp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--borderHi);border-radius:16px;overflow:hidden;margin:28px 0 0;background:var(--surface)}
+.inapp .t{padding:24px}
+.inapp h3{margin:0 0 8px;color:var(--ink);font-size:20px;letter-spacing:-.3px}
+.inapp p{font-size:15px;color:var(--mutedHi)}
+.inapp .b{display:flex;gap:8px;flex-wrap:wrap}.inapp .b img{height:40px;width:auto}
+.inapp .s{background:#0c0b10;border-left:1px solid var(--borderHi)}
+.inapp .s img{width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:600px){.inapp{grid-template-columns:1fr}.inapp .s{border:0;border-top:1px solid var(--borderHi);max-height:240px}}
+
+table{width:100%;border-collapse:collapse;font:15px Geist Mono,monospace}
+th{font:600 13px Geist,sans-serif;color:var(--muted);text-align:right;padding:10px 12px;border-bottom:1px solid var(--borderHi)}
+th:first-child,td:first-child{text-align:left}
+td{padding:12px;text-align:right;border-bottom:1px solid var(--border);color:var(--text)}
+td:first-child{color:var(--ink);font-weight:700}
+tr.hl td{color:var(--AHi)}
+details{border-bottom:1px solid var(--border);padding:16px 0}
+summary{cursor:pointer;color:var(--ink);font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';color:var(--A);font-weight:400}
+details[open] summary::after{content:'–'}
+details p{margin:10px 0 0;color:var(--mutedHi);font-size:16px}
+.src{font-size:14px;color:var(--mutedHi);padding-left:18px}.src li{margin-bottom:8px}.src a{color:var(--ink)}
+.note{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px;margin-top:32px}
+footer{border-top:1px solid var(--border);padding:28px 24px;font-size:13px;color:var(--muted);display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="brand" href="a-home.html"><img src="img/mark.webp" alt="">DOSR-AI</a><a class="get" href="https://apps.apple.com/us/app/dosr-ai/id6789022725">Get the app</a></div></nav>
+
+<header class="top"><div class="bd" data-draw="obsidian:#10b981"></div><div class="in">
+  <a class="crumb" href="#">Guides</a>
+  <h1>How to reconstitute a peptide vial.</h1>
+  <div class="by">DOSR-AI team · Updated Dec 19, 2026 · 3 sources</div>
+</div></header>
+
+<div class="grid">
+  <aside class="toc" aria-label="On this page"><b>On this page</b>
+    <a href="#answer" class="on">The math</a><a href="#steps">Three steps</a><a href="#example">Example</a><a href="#table">mcg per unit</a><a href="#faq">Questions</a><a href="#sources">Sources</a>
+  </aside>
+  <article>
+    <section class="ace" id="answer">
+      <span class="r">A</span>
+      <p class="q">The short answer</p>
+      <p class="ans">Divide mg by mL of water, then read it in units: a <em>5 mg</em> vial with <em>2 mL</em> is <em>25 mcg</em> per unit.</p>
+      <div class="draw"><div data-draw="vial:0.8:5 MG"></div><div data-draw="syringe:0.1"></div></div>
+      <p class="fine">Educational only. Not dosing advice: every number here is an example.</p>
+    </section>
+
+    <h2 id="steps">Three steps.</h2>
+    <ol class="steps">
+      <li><b>Concentration</b><code>mg in vial ÷ mL of water = mg per mL</code></li>
+      <li><b>Per unit</b><code>mg per mL × 1000 ÷ 100 = mcg per unit</code></li>
+      <li><b>Units to draw</b><code>amount in mcg ÷ mcg per unit = units</code></li>
+    </ol>
+    <p style="font-size:15px;color:var(--muted);margin-top:12px">Why ÷ 100: a U-100 syringe holds 100 units in 1 mL, so 1 unit = 0.01 mL.</p>
+
+    <h2 id="example">Example.</h2>
+    <div class="ex">
+      <div><span>Vial</span><b>5 mg</b></div><div><span>Water</span><b>2 mL bacteriostatic</b></div>
+      <div><span>Concentration</span><b>5 ÷ 2 = 2.5 mg/mL</b></div><div><span>Per unit</span><b>2.5 × 1000 ÷ 100 = 25 mcg</b></div>
+      <div><span>Example amount</span><b>250 mcg ÷ 25 = 10 units</b></div>
+    </div>
+    <div class="inapp">
+      <div class="t"><h3>Skip the math next time.</h3><p>DOSR-AI does all three steps and draws the syringe to the mark.</p>
+        <div class="b"><a href="https://apps.apple.com/us/app/dosr-ai/id6789022725"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a><a href="https://play.google.com/store/apps/details?id=com.dosrai.app"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a></div></div>
+      <div class="s"><img src="img/vial.webp" alt="DOSR-AI's vial calculator" width="900" height="660"></div>
+    </div>
+
+    <h2 id="table">mcg per unit, at a glance.</h2>
+    <p style="color:var(--mutedHi)">On a U-100 syringe. More water, fewer mcg per unit.</p>
+    <table><thead><tr><th>Vial</th><th>1 mL water</th><th>2 mL water</th><th>3 mL water</th></tr></thead>
+      <tbody><tr><td>2 mg</td><td>20</td><td>10</td><td>6.67</td></tr><tr class="hl"><td>5 mg</td><td>50</td><td>25</td><td>16.67</td></tr><tr><td>10 mg</td><td>100</td><td>50</td><td>33.33</td></tr></tbody></table>
+
+    <h2 id="faq">Questions.</h2>
+    <details open><summary>How much bacteriostatic water should I add?</summary><p>The water doesn't change how much compound is in the vial, only how strong each unit is. More water means fewer mcg per unit, which makes small amounts easier to read on the syringe. Follow your prescriber's or supplier's instructions.</p></details>
+    <details><summary>How much is one unit on a U-100 syringe?</summary><p>0.01 mL. A U-100 syringe holds 100 units in 1 mL, so 10 units is 0.1 mL and 50 units is 0.5 mL.</p></details>
+    <details><summary>Bacteriostatic water or sterile water?</summary><p>Bacteriostatic water contains 0.9% benzyl alcohol, a preservative that lets one vial be used more than once. Sterile water has no preservative and is meant for a single use.</p></details>
+    <details><summary>How long does a mixed vial last?</summary><p>A punctured multi-dose vial is generally used within 28 days unless its label says otherwise. A mixed compound can break down sooner, so date the vial, keep it in the fridge at 2 to 8°C, and follow your source.</p></details>
+
+    <h2 id="sources">Sources.</h2>
+    <ol class="src">
+      <li><a href="https://medlineplus.gov/ency/patientinstructions/000660.htm">MedlinePlus: Giving an insulin injection</a> (U-100 = 100 units in 1 mL)</li>
+      <li><a href="https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=bacteriostatic+water+for+injection">DailyMed: Bacteriostatic Water for Injection labels</a> (0.9% benzyl alcohol, multi-dose)</li>
+      <li><a href="https://www.cdc.gov/injection-safety/">CDC: Injection Safety</a> (multi-dose vials, 28 days after first puncture)</li>
+    </ol>
+    <p class="note">Not medical advice. Talk to a clinician about anything you take.</p>
+  </article>
+</div>
+<footer><span>DOSR-AI</span><a href="a-home.html">Home</a><span>Privacy</span><span>Terms</span><span>© 2026 DOSR AI LLC</span></footer>
+<script src="parts.js"></script>
+<script>{
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  links.forEach((a) => { const t = document.querySelector(a.hash); if (t) io.observe(t); });
+}</script>
+</body>
+</html>

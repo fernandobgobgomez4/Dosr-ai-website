@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2 · DOSR-AI website lab</title>
+<meta name="claude:search" content="A design lab for a health and fitness app's marketing website: two directions for the home page and two for a guide page, shown side by side in desktop and phone frames you can scroll. Dark, built from the app's own colours, fonts and real screens. Opens with the two picks to make and a recommendation, then the research behind each idea.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070709;--surface:#0e0e11;--card:#15151a;--border:#1d1d24;--borderHi:#2d2d36;--ink:#fff;--text:#dcdce0;--muted:#8a8a94;--mutedHi:#a1a1aa;--A:#10b981;--K:#ef4444;--Q:#f59e0b;--J:#22d3ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.in{max-width:1320px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 8px}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-1.4px;color:var(--ink);margin:0 0 6px;font-weight:800}
+.tag{color:var(--muted);font-size:14px;margin:0 0 28px}
+.calls{display:grid;gap:10px;margin:0 0 8px}
+.call{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:16px 18px;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
+.call b.n{font:700 20px Geist Mono,monospace;color:var(--A);grid-row:span 2}
+.call p{margin:0;color:var(--ink);font-size:17px}
+.call span{color:var(--mutedHi);font-size:15px}
+.call em{font-style:normal;color:var(--A);font-weight:700}
+section{padding:40px 0 8px}
+h2{font-size:clamp(24px,3vw,30px);letter-spacing:-.6px;color:var(--ink);margin:0 0 4px}
+.lead{color:var(--mutedHi);margin:0 0 20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:980px){.pair{grid-template-columns:1fr}}
+.opt{border:1px solid var(--border);border-radius:16px;padding:16px;background:var(--surface)}
+.opt.rec{border-color:color-mix(in srgb,var(--A) 55%,var(--border))}
+.oh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.oh b{font:800 26px Geist,sans-serif;color:var(--ink)}
+.oh strong{color:var(--ink);font-size:17px}
+.pick{font:700 12px Geist,sans-serif;color:#070709;background:var(--A);padding:3px 9px;border-radius:999px}
+.opt>p{margin:0 0 14px;color:var(--mutedHi);font-size:15px}
+.frames{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:start}
+.fr label{display:block;font-size:13px;color:var(--mutedHi);margin:0 0 6px;font-weight:700}
+.vp{position:relative;overflow:hidden;border:1px solid var(--borderHi);border-radius:11px;background:#000}
+.vp iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+.open{display:inline-block;margin-top:10px;font-size:13px;color:var(--mutedHi)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.why div{padding:16px 18px;border:1px solid var(--border);border-radius:11px}
+.why b{display:block;color:var(--ink);margin-bottom:4px}
+.why span{font-size:14px;color:var(--mutedHi)}
+.why a{font-size:13px;color:var(--muted)}
+details{border:1px solid var(--border);border-radius:11px;padding:14px 18px;margin:12px 0}
+summary{cursor:pointer;color:var(--ink);font-weight:700}
+details ul{margin:12px 0 0;padding-left:18px;color:var(--mutedHi);font-size:15px}
+details li{margin-bottom:6px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sw i{display:flex;align-items:flex-end;width:120px;height:64px;border-radius:11px;padding:8px;font:12px Geist Mono,monospace;font-style:normal;color:#070709}
+footer{padding:40px 0 64px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="in">
+<header>
+  <h1>A new website for DOSR-AI.</h1>
+  <p class="tag">E2 · lab, nothing is live · built from the app's own colours, Geist, real screens and its own syringe and vial drawings</p>
+  <div class="calls">
+    <div class="call"><b class="n">1</b><p>Home page: <em>A, "The Hand"</em> or <em>B, "One screen at a time"</em>?</p><span>A gives each feature its Home card's colour and puts the screen beside the words. B is one centred headline and one big real screen per section. I recommend B: it's the simpler one.</span></div>
+    <div class="call"><b class="n">2</b><p>Guide page: <em>A, answer card + contents</em> or <em>B, app screen first</em>?</p><span>A opens with the answer in an Ace card, drawn with the app's syringe, with a contents list on the side. B opens with the real calculator screen in one column. I recommend A: the answer comes first, and the app pitch sits inside the text, where the research says pitches get clicked.</span></div>
+  </div>
+</header>
+
+<section id="home">
+  <h2>1 · Home page</h2>
+  <p class="lead">Each frame scrolls. Left: computer. Right: phone.</p>
+  <div class="pair">
+    <div class="opt">
+      <div class="oh"><b>A</b><strong>The Hand</strong></div>
+      <p>Four rows, one per Home card: K lifts in red, Q food in amber, A compounds in green, J sites in cyan. QR code for computer visitors.</p>
+      <div class="frames">
+        <div class="fr"><label>A · Home · computer</label><div class="vp" data-w="1280" data-h="800"><iframe src="a-home.html" title="A home, computer" loading="lazy"></iframe></div></div>
+        <div class="fr"><label>A · Home · phone</label><div class="vp" data-w="390" data-h="844"><iframe src="a-home.html" title="A home, phone" loading="lazy"></iframe></div></div>
+      </div>
+      <a class="open" href="a-home.html" target="_blank">Open A home full size</a>
+    </div>
+    <div class="opt rec">
+      <div class="oh"><b>B</b><strong>One screen at a time</strong><span class="pick">My pick</span></div>
+      <p>One headline and one big screen per section. The backdrop's edge changes colour with the section. On phones, a small Get bar stays at the bottom.</p>
+      <div class="frames">
+        <div class="fr"><label>B · Home · computer</label><div class="vp" data-w="1280" data-h="800"><iframe src="b-home.html" title="B home, computer" loading="lazy"></iframe></div></div>
+        <div class="fr"><label>B · Home · phone</label><div class="vp" data-w="390" data-h="844"><iframe src="b-home.html" title="B home, phone" loading="lazy"></iframe></div></div>
+      </div>
+      <a class="open" href="b-home.html" target="_blank">Open B home full size</a>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <h2>2 · Guide page (reconstitution)</h2>
+  <p class="lead">Same guide text as today, word for word. Only the layout and the pictures change.</p>
+  <div class="pair">
+    <div class="opt rec">
+      <div class="oh"><b>A</b><strong>Answer card + contents</strong><span class="pick">My pick</span></div>
+      <p>The answer comes first, in an Ace card with the app's own vial and syringe drawn to 10 units. Contents list on the side. "Skip the math" sits right after the example.</p>
+      <div class="frames">
+        <div class="fr"><label>A · Guide · computer</label><div class="vp" data-w="1280" data-h="800"><iframe src="a-guide.html" title="A guide, computer" loading="lazy"></iframe></div></div>
+        <div class="fr"><label>A · Guide · phone</label><div class="vp" data-w="390" data-h="844"><iframe src="a-guide.html" title="A guide, phone" loading="lazy"></iframe></div></div>
+      </div>
+      <a class="open" href="a-guide.html" target="_blank">Open A guide full size</a>
+    </div>
+    <div class="opt">
+      <div class="oh"><b>B</b><strong>App screen first</strong></div>
+      <p>One reading column. The first picture is the real calculator screen, with jump chips under it and a small Get bar on phones.</p>
+      <div class="frames">
+        <div class="fr"><label>B · Guide · computer</label><div class="vp" data-w="1280" data-h="800"><iframe src="b-guide.html" title="B guide, computer" loading="lazy"></iframe></div></div>
+        <div class="fr"><label>B · Guide · phone</label><div class="vp" data-w="390" data-h="844"><iframe src="b-guide.html" title="B guide, phone" loading="lazy"></iframe></div></div>
+      </div>
+      <a class="open" href="b-guide.html" target="_blank">Open B guide full size</a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <h2>Why it looks like this</h2>
+  <p class="lead">The research, in eight ideas. Both directions follow all of them. Full write-up with every source: vault WIKI/Dosr-AI/Website-Design-Research-12-19.md</p>
+  <div class="why">
+    <div><b>Real screens are the picture</b><span>People study pictures that carry information and skip decoration. So: live app crops, no store shots with text baked in, no empty phone frames.</span><br><a href="https://www.nngroup.com/articles/photos-as-web-content/">NN/g</a></div>
+    <div><b>The first screen does the job</b><span>57% of viewing time is above the fold and 81% is in the first three screens. Short headline, badges and a screen, all up top.</span><br><a href="https://www.nngroup.com/articles/scrolling-and-attention/">NN/g</a></div>
+    <div><b>Cut words</b><span>People read 20 to 28% of a page. One headline and one line per section.</span><br><a href="https://www.nngroup.com/articles/how-little-do-users-read/">NN/g</a></div>
+    <div><b>Official badges, App Store first</b><span>Apple's rules: real artwork, at least 40 px tall, listed first. On phones use a small bar, never a full-screen pop-up.</span><br><a href="https://developer.apple.com/app-store/marketing/guidelines/">Apple</a> · <a href="https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials">Google</a></div>
+    <div><b>Answer first</b><span>Guides lead with the answer, then the steps, and every heading starts with its key words.</span><br><a href="https://www.nngroup.com/articles/inverted-pyramid/">NN/g</a></div>
+    <div><b>Pitch inside the text</b><span>In-text calls brought 47 to 93% of leads on HubSpot's top posts, against 6% for end banners. Side rails got 0.8% of looks.</span><br><a href="https://www.slideshare.net/HubSpot/generate-traffic-and-conversions-on-your-blog-without-creating-another-post">HubSpot</a> · <a href="https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/">NN/g</a></div>
+    <div><b>Trust for health pages</b><span>Google weighs trust most on health topics: a byline, an updated date and numbered primary sources. Shotsy's guides do exactly this.</span><br><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google</a></div>
+    <div><b>Fast and plain</b><span>Static pages with ~30 KB images, aiming for LCP under 2.5 s. HowTo rich results ended in 2023, so the guides don't depend on them.</span><br><a href="https://web.dev/articles/vitals">web.dev</a> · <a href="https://developers.google.com/search/blog/2023/08/howto-faq-changes">Google</a></div>
+  </div>
+  <details><summary>What I left out, and why</summary><ul>
+    <li>No star rating or user count: we don't have a number worth showing yet. Strong and Shotsy put theirs right under the hero, so add a stat row the day the reviews are there.</li>
+    <li>No reviewer name on the guide: we have no credentialed reviewer, and a made-up one hurts trust with Google. "DOSR-AI team" plus dated sources is the honest version.</li>
+    <li>Dark guides: NN/g finds light text-on-dark harder to read in long articles for most people. I kept the brief's dark look; a light reading mode for guides could come later.</li>
+    <li>Couldn't study WHOOP, Hevy or Fitbod: their sites block automated readers. The research covers Oura, MacroFactor, Strong, Ladder and Shotsy.</li>
+  </ul></details>
+  <details><summary>Design notes</summary><ul>
+    <li>Colours are the app's own (lib/theme.ts): bg #070709, cards #15151a, text #dcdce0, and the Hand card colours.</li>
+    <li>Type is Geist for words and Geist Mono for numbers, the same as the app. Headlines run 40 to 88 px with tight tracking; body text is 16 to 17 px.</li>
+    <li>The backdrop is the app's Obsidian (components/Backdrop.tsx): three facets off the top right and one accent edge. The syringe and vial are ported line for line from SyringeBody.tsx and VialGlyph.tsx.</li>
+    <li>Depth comes from lighter surfaces, not shadows, the app's A1 rule.</li>
+  </ul>
+  <div class="sw"><i style="background:var(--A)">A · dose</i><i style="background:var(--K)">K · lift</i><i style="background:var(--Q)">Q · food</i><i style="background:var(--J)">J · water</i><i style="background:#15151a;color:#dcdce0;border:1px solid #2d2d36">card</i></div>
+  </details>
+</section>
+<footer>E2 · 12-19 · branch site/e2-redesign in dosr-ai-website (off seo/d4-site-rotation) · not merged, nothing deployed</footer>
+</div>
+<script>{
+  const fit = () => document.querySelectorAll('.vp').forEach((v) => {
+    const w = +v.dataset.w, h = +v.dataset.h, s = v.clientWidth / w, f = v.querySelector('iframe');
+    v.style.height = h * s + 'px'; f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = `scale(${s})`;
+  });
+  const ro = new ResizeObserver(fit); document.querySelectorAll('.vp').forEach((v) => ro.observe(v)); fit();
+}</script>
+</body>
+</html>

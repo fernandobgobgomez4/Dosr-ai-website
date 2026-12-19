@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · The Hand · Home</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@400;700&display=swap">
+<style>
+/* Direction A, "The Hand": the page is cut into the app's four Hand cards. Each pillar wears its card's colour
+   (Ace = dose green, King = lift red, Queen = food amber, Jack = water cyan), the same rule the app uses. */
+:root{--bg:#070709;--surface:#0e0e11;--card:#15151a;--border:#1d1d24;--borderHi:#2d2d36;--ink:#fff;--text:#dcdce0;--muted:#8a8a94;--mutedHi:#a1a1aa;
+--A:#10b981;--K:#ef4444;--Q:#f59e0b;--J:#22d3ee;--L:#a78bfa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,7,9,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.3px}
+.brand img{width:26px;height:26px}
+nav .links{display:flex;gap:20px;margin-left:auto;font-size:14px;color:var(--mutedHi)}
+nav .links a{text-decoration:none}
+.get{background:var(--A);color:#070709;font-weight:700;font-size:14px;padding:10px 16px;border-radius:11px;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+@media(max-width:700px){nav .links{display:none}.get{margin-left:auto}}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero .bd{position:absolute;inset:0 0 0 auto;width:min(760px,100%);opacity:1}
+.hero .bd svg{width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-2px;color:var(--ink);margin:0 0 18px;font-weight:800}
+.lede{font-size:18px;color:var(--mutedHi);margin:0 0 28px;max-width:30ch}
+.cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cta img{height:48px;width:auto}
+.qr{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:13px;color:var(--muted)}
+.qr .code{width:72px;height:72px;background:#fff;border-radius:8px;padding:5px}
+.qr .code img,.qr .code canvas{width:100%!important;height:100%!important}
+@media(max-width:900px){.qr{display:none}}
+.shot{border-radius:16px;border:1px solid var(--borderHi);overflow:hidden;background:#0c0b10}
+.hero .shot{transform:rotate(-1.5deg)}
+.fine{font:13px Geist Mono,monospace;color:var(--muted);margin-top:14px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:40px;gap:32px}}
+
+/* the four cards */
+.hand{padding:88px 0 24px}
+.hand h2,.sec h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-1.2px;color:var(--ink);margin:0 0 10px;font-weight:800}
+.sub{color:var(--mutedHi);margin:0;max-width:44ch}
+.pillar{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 0;border-top:1px solid var(--border)}
+.pillar:nth-of-type(even) .copy{order:2}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:52px;height:68px;border:1.5px solid var(--c);border-radius:11px;
+  color:var(--c);font-weight:800;font-size:30px;background:color-mix(in srgb,var(--c) 12%,transparent);margin-bottom:22px}
+.pillar h3{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-1px;color:var(--ink);margin:0 0 12px;font-weight:800}
+.pillar p{margin:0;color:var(--mutedHi);font-size:17px;max-width:34ch}
+.pillar .shot{border-color:color-mix(in srgb,var(--c) 45%,var(--borderHi));max-width:480px;justify-self:center;width:100%}
+.guide{display:inline-block;margin-top:18px;font-size:14px;color:var(--c);text-decoration:none;font-weight:700}
+@media(max-width:800px){.pillar{grid-template-columns:1fr;gap:28px;padding:48px 0}.pillar:nth-of-type(even) .copy{order:0}}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:24px 0 96px}
+.facts div{padding:24px;border-right:1px solid var(--border)}
+.facts div:last-child{border:0}
+.facts b{display:block;font:700 34px Geist Mono,monospace;color:var(--ink);letter-spacing:-1px}
+.facts span{font-size:13px;color:var(--muted)}
+@media(max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--border)}}
+
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px}
+.plan.pro{border-color:color-mix(in srgb,var(--A) 40%,var(--border))}
+.plan h4{margin:0 0 6px;color:var(--ink);font-size:15px}
+.plan .p{font:700 34px Geist Mono,monospace;color:var(--ink)}
+.plan .p small{font-size:14px;color:var(--muted)}
+.plan ul{margin:16px 0 0;padding:0;list-style:none;font-size:15px;display:grid;gap:8px}
+.plan li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:2px;background:var(--A);margin-right:10px;vertical-align:2px}
+@media(max-width:700px){.price{grid-template-columns:1fr}}
+.sec{padding:96px 0;border-top:1px solid var(--border)}
+
+.close{position:relative;overflow:hidden;text-align:center;padding:110px 0 120px;border-top:1px solid var(--border)}
+.close .bd{position:absolute;inset:0}.close .bd svg{width:100%;height:100%}
+.close .wrap{position:relative}
+.close img.kuma{width:120px;margin:0 auto 12px}
+.close .cta{justify-content:center}
+footer{border-top:1px solid var(--border);padding:28px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap}
+footer .wrap span:last-child{margin-left:auto}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="img/mark.webp" alt="">DOSR-AI</a>
+  <div class="links"><a href="#lifts">Lifts</a><a href="#food">Food</a><a href="#dose">Compounds</a><a href="#pricing">Pricing</a><a href="a-guide.html">Guides</a></div>
+  <a class="get" href="https://apps.apple.com/us/app/dosr-ai/id6789022725">Get the app</a>
+</div></nav>
+
+<header class="hero">
+  <div class="bd" data-draw="obsidian:#10b981"></div>
+  <div class="wrap">
+    <div>
+      <h1>Food, lifts, compounds. One app.</h1>
+      <p class="lede">Your whole day on one screen.</p>
+      <div class="cta">
+        <a href="https://apps.apple.com/us/app/dosr-ai/id6789022725"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.dosrai.app"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a>
+      </div>
+      <div class="qr"><div class="code" id="qr"></div>On a computer? Scan to get it on your phone.</div>
+      <div class="fine">Free · iPhone &amp; Android</div>
+    </div>
+    <div class="shot"><img src="img/day.webp" alt="DOSR-AI Home: today's four cards, dose, lift, food and water" width="900" height="484"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hand">
+    <h2>Four cards. Your whole day.</h2>
+    <p class="sub">Each one opens its own tracker.</p>
+  </section>
+
+  <section class="pillar" id="lifts" style="--c:var(--K)">
+    <div class="copy"><div class="rank">K</div><h3>Every lift, in 3D.</h3><p>See the form before you load the bar.</p></div>
+    <div class="shot"><img src="img/lift.webp" alt="Bench press in 3D in DOSR-AI" width="900" height="973"></div>
+  </section>
+
+  <section class="pillar" id="food" style="--c:var(--Q)">
+    <div class="copy"><div class="rank">Q</div><h3>Eat to your numbers.</h3><p>Grams to go, not a wall of charts.</p></div>
+    <div class="shot"><img src="img/food.webp" alt="Food and water today in DOSR-AI" width="900" height="721"></div>
+  </section>
+
+  <section class="pillar" id="dose" style="--c:var(--A)">
+    <div class="copy"><div class="rank">A</div><h3>Vial math, done.</h3><p>Peptides, GLP-1s, TRT. Draws the syringe to the mark.</p>
+      <a class="guide" href="a-guide.html">Guide: reconstitute a vial →</a></div>
+    <div class="shot"><img src="img/vial.webp" alt="The vial calculator in DOSR-AI" width="900" height="660"></div>
+  </section>
+
+  <section class="pillar" id="sites" style="--c:var(--J)">
+    <div class="copy"><div class="rank">J</div><h3>Rotate every spot.</h3><p>A body map that remembers where you went last.</p>
+      <a class="guide" href="#">Guide: rotate injection sites →</a></div>
+    <div class="shot"><img src="img/sites.webp" alt="Injection site body map in DOSR-AI" width="900" height="1359" style="max-height:560px;object-fit:cover;object-position:top"></div>
+  </section>
+
+  <div class="facts" aria-label="What's inside">
+    <div><b>235</b><span>lifts</span></div><div><b>132</b><span>compounds</span></div><div><b>24</b><span>lessons, with sources</span></div><div><b>2</b><span>stores, one account</span></div>
+  </div>
+
+  <section class="sec" id="pricing">
+    <h2>Free to start.</h2>
+    <div class="price">
+      <div class="plan"><h4>Free</h4><div class="p">$0</div><ul><li>Lifts, food and water</li><li>Doses, stacks, site rotation</li><li>Vial math and Learn</li></ul></div>
+      <div class="plan pro"><h4>DOSR Pro</h4><div class="p">$49.99 <small>/ year</small></div><ul><li>Unlimited coach chats</li><li>Full history, bloodwork records</li><li>7-day free trial</li></ul></div>
+    </div>
+  </section>
+</main>
+
+<section class="close">
+  <div class="bd" data-draw="obsidian:#10b981"></div>
+  <div class="wrap">
+    <img class="kuma" src="img/panda-peek.webp" alt="Kuma, the DOSR-AI red panda">
+    <h2 style="font-size:clamp(32px,4.4vw,48px);letter-spacing:-1.4px;color:#fff;margin:0 0 26px;line-height:1.05">Start with day one.</h2>
+    <div class="cta">
+      <a href="https://apps.apple.com/us/app/dosr-ai/id6789022725"><img src="img/app-store-badge.svg" alt="Download on the App Store"></a>
+      <a href="https://play.google.com/store/apps/details?id=com.dosrai.app"><img src="img/google-play-badge.png" alt="Get it on Google Play"></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>DOSR-AI</span><a href="a-guide.html">Guides</a><span>Privacy</span><span>Terms</span><span>© 2026 DOSR AI LLC</span></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="parts.js"></script>
+<script>{ try { new QRCode(document.getElementById('qr'), { text: 'https://dosrai.com/', width: 124, height: 124, colorDark: '#070709', colorLight: '#ffffff' }); } catch (e) {} }</script>
+</body>
+</html>
