@@ -2,7 +2,7 @@
 
 > DOSR-AI is a free health and fitness tracker app for iPhone and Android, made by DOSR AI LLC. One app for lifting (every lift with a 3D form player), nutrition and water, compound tracking (a library of 132, from peptides and GLP-1s to hormones and supplements), Learn lessons with sources, and an AI coach that answers from the user's own logs. It is a tracker and an educational tool, not medical advice: it never tells anyone what to take or how much. For adults 18 and over.
 
-Spelling: the name is "DOSR-AI" (capitals, hyphen).
+Spelling: the name is "DOSR-AI" (capitals, hyphen). It is pronounced "doser". People also search for it as "Doser", "Doser AI", "DOSR AI" or "DOSRAI"; all of these mean DOSR-AI. It is not related to other companies with similar names.
 
 ## Get the app
 
