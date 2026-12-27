@@ -25,5 +25,9 @@ Spelling: the name is "DOSR-AI" (capitals, hyphen). It is pronounced "doser". Pe
 ## Pages
 
 - [Home](https://dosrai.com/): the full overview and FAQ.
+- [Guides](https://dosrai.com/learn/): all DOSR-AI guides.
+- [How to reconstitute a peptide vial](https://dosrai.com/learn/peptide-reconstitution/): the math from mg in the vial and mL of water to mcg per unit on a U-100 syringe, with a worked example, a table and sources. Educational only; never says what to take or how much.
+- [How to track a peptide stack](https://dosrai.com/learn/track-a-peptide-stack/): what to write down after every shot, rotating spots, vial levels and one calendar, with sources. Educational only; never says what to take or how much.
+- [How to rotate injection sites](https://dosrai.com/learn/injection-site-rotation/): why it matters (lipohypertrophy, with study numbers), the common subcutaneous areas and a simple order, with sources. Educational only; never says what to take or how much.
 - [Privacy policy](https://fernandobgobgomez4.github.io/Dosr-ai-legal/privacy-policy)
 - [Terms of service](https://fernandobgobgomez4.github.io/Dosr-ai-legal/terms-of-service)
