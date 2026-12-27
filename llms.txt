@@ -14,9 +14,9 @@ Spelling: the name is "DOSR-AI" (capitals, hyphen). It is pronounced "doser". Pe
 - Lifts: log sets, with a 3D player showing the form for each lift.
 - Nutrition and water: a nutrition plan you eat on pace with, plus water tracking.
 - Compounds: log any compound you take; if it is not in the library, add it by name.
-- Learn: short lessons with sources.
-- Coach: an AI coach that reads your own logs.
-- Data: logs are private to the account; export as CSV or JSON any time; deleting the account deletes the data.
+- Learn: 35 short lessons with sources.
+- Kuma: a red panda AI coach that answers from your own logs.
+- Data: logs are private to the account; deleting the account deletes the data.
 
 ## Pricing
 
