@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>3D lift</title><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{margin:0;height:100%;background:#0b0b0f;overflow:hidden;-webkit-user-select:none;user-select:none}#stage{position:fixed;inset:0;cursor:grab}#stage:active{cursor:grabbing}#stage canvas{display:block;width:100%;height:100%}</style></head>
+<body><div id="stage"></div><script src="player.js"></script><script>
+// The app's own 3D lift player (Documents/DOSR-AI-3D/player), four lifts only. The home page talks to it by postMessage.
+DOSR.send({cmd:'bg',hex:'#0b0b0f'});DOSR.send({cmd:'accent',hex:'#ef4444'});
+const c=DOSR.debug.controls;c.enableZoom=false; // the wheel always scrolls the page
+c.object.zoom=.88;c.object.updateProjectionMatrix(); // headroom
+c.minPolarAngle=.9;c.maxPolarAngle=1.6;
+</script></body></html>
