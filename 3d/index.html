@@ -4,7 +4,7 @@
 <body><div id="stage"></div><script src="player.js"></script><script>
 // The app's own 3D lift player (Documents/DOSR-AI-3D/player), four lifts only. The home page talks to it by postMessage.
 DOSR.send({cmd:'bg',hex:'#0b0b0f'});DOSR.send({cmd:'accent',hex:'#ef4444'});
-const c=DOSR.debug.controls;c.enableZoom=false; // the wheel always scrolls the page
+const c=DOSR.debug.controls;c.enableZoom=false;document.querySelector('canvas').style.touchAction='pan-y'; // the wheel always scrolls the page
 c.object.zoom=.88;c.object.updateProjectionMatrix(); // headroom
 c.minPolarAngle=.9;c.maxPolarAngle=1.6;
 </script></body></html>
